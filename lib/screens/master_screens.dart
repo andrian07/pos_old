@@ -34,6 +34,7 @@ class MasterListScreen extends StatefulWidget {
 class _MasterListScreenState extends State<MasterListScreen> {
   final _svc = MasterService();
   List<Map<String, dynamic>> _rows = [];
+  bool _onlyZero = false;
   bool _loading = true;
 
   MasterKind get kind => widget.kind;
@@ -428,9 +429,7 @@ class _MasterListScreenState extends State<MasterListScreen> {
           Text(asStr(r['product_name']), style: bold),
           _Pill(asStr(r['category_name'])),
           _Pill(
-            asInt(r['product_stock']) == 0
-                ? '-'
-                : '${asStr(r['product_stock'])} ${asStr(r['unit_name'])}',
+            "${asInt(r['product_stock'])} ${asStr(r['unit_name'])}".trim(),
             muted: true,
           ),
           Text(rpId(r['product_price']), style: bold),
@@ -481,17 +480,68 @@ class _MasterListScreenState extends State<MasterListScreen> {
       ],
       child: _loading
           ? const Center(child: CircularProgressIndicator())
-          : DataTableCard(
-              columns: _columns,
-              searchText: [
-                for (final r in _rows) r.values.map(asStr).join(' '),
+          : Column(
+              children: [
+                if (kind == MasterKind.product) _stockFilter(),
+                Expanded(child: _table()),
               ],
-              rows: [for (final r in _rows) _cells(r)],
-              sortValues: [for (final r in _rows) _sortValues(r)],
-              rowVerticalPadding: 8,
-              verticalLines: false,
-              searchHint: 'Search ${kind.title.toLowerCase()}...',
             ),
+    );
+  }
+
+  List<Map<String, dynamic>> get _visible =>
+      kind == MasterKind.product && _onlyZero
+      ? [
+          for (final r in _rows)
+            if (asInt(r['product_stock']) <= 0) r,
+        ]
+      : _rows;
+
+  Widget _stockFilter() {
+    final zero = _rows.where((r) => asInt(r['product_stock']) <= 0).length;
+    Widget chip(String label, bool sel, VoidCallback onTap) => Padding(
+      padding: const EdgeInsets.only(right: 10),
+      child: ChoiceChip(
+        label: Text(label),
+        selected: sel,
+        onSelected: (_) => onTap(),
+        selectedColor: Brand.blue,
+        labelStyle: TextStyle(
+          fontWeight: FontWeight.w700,
+          color: sel ? Colors.white : const Color(0xFF0B2A6B),
+        ),
+        showCheckmark: false,
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        children: [
+          chip(
+            'Semua (${_rows.length})',
+            !_onlyZero,
+            () => setState(() => _onlyZero = false),
+          ),
+          chip(
+            'Stok 0 ($zero)',
+            _onlyZero,
+            () => setState(() => _onlyZero = true),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _table() {
+    final rows = _visible;
+    return DataTableCard(
+      columns: _columns,
+      searchText: [for (final r in rows) r.values.map(asStr).join(' ')],
+      rows: [for (final r in rows) _cells(r)],
+      sortValues: [for (final r in rows) _sortValues(r)],
+      rowVerticalPadding: 8,
+      verticalLines: false,
+      searchHint: 'Search ${kind.title.toLowerCase()}...',
     );
   }
 }
