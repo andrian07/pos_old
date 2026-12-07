@@ -4,7 +4,9 @@ import 'package:barcode/barcode.dart';
 import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+
 import 'printer_settings.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Pengaturan label barcode (disimpan di perangkat, seperti localStorage di web).
@@ -58,10 +60,10 @@ class BarcodeSettings {
 /// Cetak label barcode: 3 kolom per baris, kertas 96mm x 18mm
 /// (sama dengan views/pages/printbarcode.php di versi web).
 class BarcodePrinter {
-  static const double cellW = 32; // mm
-  static const double cellH = 18; // mm
-  static const double barcodeW = 28; // mm
-  static const double barcodeH = 6.5; // mm
+  static double get cellW => PaperSettings.labelW; // mm
+  static double get cellH => PaperSettings.labelH; // mm
+  static double get barcodeW => (cellW - 4).clamp(10, 200).toDouble(); // mm
+  static double get barcodeH => cellH * 6.5 / 18; // mm
 
   /// 1 px CSS = 0.2646 mm = 0.75 pt.
   static const double pxToPt = 0.75;

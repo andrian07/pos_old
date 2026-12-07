@@ -527,20 +527,20 @@ class _PrintReportScreenState extends State<PrintReportScreen> {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                        _formatOption(
-                          _Format.pdf,
-                          'PDF',
-                          'Cocok untuk arsip, berbagi, dan dicetak.',
-                          _fileBadge('PDF', const Color(0xFFE53935)),
-                        ),
-                        const SizedBox(width: 22),
-                        _formatOption(
-                          _Format.excel,
-                          'Excel',
-                          'Cocok untuk pengolahan dan analisis data.',
-                          _fileBadge('XLSX', const Color(0xFF16A05A)),
-                        ),
-                      ],
+                          _formatOption(
+                            _Format.pdf,
+                            'PDF',
+                            'Cocok untuk arsip, berbagi, dan dicetak.',
+                            _fileBadge('PDF', const Color(0xFFE53935)),
+                          ),
+                          const SizedBox(width: 22),
+                          _formatOption(
+                            _Format.excel,
+                            'Excel',
+                            'Cocok untuk pengolahan dan analisis data.',
+                            _fileBadge('XLSX', const Color(0xFF16A05A)),
+                          ),
+                        ],
                       ),
                     ),
                     if (_format == _Format.pdf) ...[

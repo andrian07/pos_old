@@ -68,3 +68,32 @@ class PrinterSettings {
     );
   }
 }
+
+/// Ukuran kertas (mm): lebar struk POS dan ukuran satu label barcode.
+/// Nilai dimuat saat aplikasi mulai dan diubah dari halaman Setting.
+class PaperSettings {
+  static double posWidth = 58;
+  static double labelW = 32;
+  static double labelH = 18;
+
+  static Future<void> load() async {
+    final p = await SharedPreferences.getInstance();
+    posWidth = p.getDouble('roxy_paper_pos_w') ?? 58;
+    labelW = p.getDouble('roxy_paper_label_w') ?? 32;
+    labelH = p.getDouble('roxy_paper_label_h') ?? 18;
+  }
+
+  static Future<void> save({
+    required double pos,
+    required double lw,
+    required double lh,
+  }) async {
+    final p = await SharedPreferences.getInstance();
+    await p.setDouble('roxy_paper_pos_w', pos);
+    await p.setDouble('roxy_paper_label_w', lw);
+    await p.setDouble('roxy_paper_label_h', lh);
+    posWidth = pos;
+    labelW = lw;
+    labelH = lh;
+  }
+}

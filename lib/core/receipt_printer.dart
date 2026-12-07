@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+
 import 'printer_settings.dart';
 
 import 'util.dart';
@@ -10,8 +11,8 @@ import 'util.dart';
 /// Struk thermal 58mm, mengikuti layout views/pages/invoice.php,
 /// printreportview.php dan printdatareportview.php.
 class ReceiptPrinter {
-  static final PdfPageFormat _format = PdfPageFormat(
-    58 * PdfPageFormat.mm,
+  static PdfPageFormat get _format => PdfPageFormat(
+    PaperSettings.posWidth * PdfPageFormat.mm,
     double.infinity,
     marginLeft: 2 * PdfPageFormat.mm,
     marginRight: 2 * PdfPageFormat.mm,
