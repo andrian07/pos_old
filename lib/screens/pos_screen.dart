@@ -358,7 +358,7 @@ class _PosViewState extends State<_PosView> {
                                   gridDelegate:
                                       const SliverGridDelegateWithMaxCrossAxisExtent(
                                         maxCrossAxisExtent: 200,
-                                        mainAxisExtent: 262,
+                                        mainAxisExtent: 300,
                                         crossAxisSpacing: 14,
                                         mainAxisSpacing: 14,
                                       ),
@@ -519,15 +519,15 @@ class _ProductCard extends StatelessWidget {
                 Center(
                   child: ProductImage(
                     file: product.image,
-                    size: 112,
+                    size: 96,
                     radius: 14,
                   ),
                 ),
                 const SizedBox(height: 10),
                 Text(
                   product.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  maxLines: 4,
+                  overflow: TextOverflow.visible,
                   style: const TextStyle(
                     fontWeight: FontWeight.w800,
                     fontSize: 15,
@@ -758,8 +758,8 @@ class _CartPanel extends StatelessWidget {
                                   children: [
                                     Text(
                                       item.name,
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 5,
+                                      overflow: TextOverflow.visible,
                                       style: const TextStyle(
                                         fontWeight: FontWeight.w800,
                                         fontSize: 14,
